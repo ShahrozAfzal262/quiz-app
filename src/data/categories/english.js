@@ -1,0 +1,132 @@
+// Format: [question, correctAnswer, wrong1, wrong2, wrong3, questionUrdu, answerUrdu]
+// questionUrdu is shown under the question; answerUrdu is shown after answering.
+const SYN = (w, m) => `'${w}' (${m}) کا ہم معنی (مترادف) لفظ منتخب کریں۔`;
+const ANT = (w, m) => `'${w}' (${m}) کا متضاد (الٹ) لفظ منتخب کریں۔`;
+const IDIOM = (w, m) => `محاورہ '${w}' (لفظی معنی: ${m}) کا مطلب کیا ہے؟`;
+const SPELL = (m) => `درست ہجے (اسپیلنگ) منتخب کریں — لفظ کا مطلب: ${m}`;
+const SENTENCE = (m) => `درست جملہ منتخب کریں — جملے کا مطلب: ${m}`;
+
+const english = [
+  // Synonyms
+  ["Choose the synonym of 'Abundant':", "Plentiful", "Scarce", "Rare", "Small", SYN('Abundant', 'وافر، بہت زیادہ'), "Abundant = وافر، بہت زیادہ — Plentiful = کثیر، بہت زیادہ"],
+  ["Choose the synonym of 'Brave':", "Courageous", "Cowardly", "Weak", "Shy", SYN('Brave', 'بہادر'), "Brave = بہادر — Courageous = دلیر، جرأت مند"],
+  ["Choose the synonym of 'Candid':", "Frank", "Secretive", "Rude", "Shy", SYN('Candid', 'صاف گو'), "Candid = صاف گو — Frank = کھرا، بے لاگ بات کرنے والا"],
+  ["Choose the synonym of 'Diligent':", "Hardworking", "Lazy", "Careless", "Slow", SYN('Diligent', 'محنتی، جانفشاں'), "Diligent = محنتی، جانفشاں — Hardworking = محنتی"],
+  ["Choose the synonym of 'Eminent':", "Distinguished", "Unknown", "Ordinary", "Poor", SYN('Eminent', 'نامور، ممتاز'), "Eminent = نامور، ممتاز — Distinguished = ممتاز، معزز"],
+  ["Choose the synonym of 'Feeble':", "Weak", "Strong", "Loud", "Bright", SYN('Feeble', 'کمزور، ناتواں'), "Feeble = کمزور، ناتواں — Weak = کمزور"],
+  ["Choose the synonym of 'Hostile':", "Unfriendly", "Kind", "Friendly", "Helpful", SYN('Hostile', 'دشمنانہ، مخالف'), "Hostile = دشمنانہ، مخالف — Unfriendly = غیر دوستانہ"],
+  ["Choose the synonym of 'Immense':", "Huge", "Tiny", "Narrow", "Short", SYN('Immense', 'بے حد، بہت بڑا'), "Immense = بے حد، بہت بڑا — Huge = بہت بڑا، عظیم"],
+  ["Choose the synonym of 'Jovial':", "Cheerful", "Sad", "Angry", "Dull", SYN('Jovial', 'خوش مزاج'), "Jovial = خوش مزاج — Cheerful = خوش باش"],
+  ["Choose the synonym of 'Lucid':", "Clear", "Confusing", "Dark", "Vague", SYN('Lucid', 'واضح، صاف'), "Lucid = واضح، صاف — Clear = صاف، واضح"],
+  ["Choose the synonym of 'Meticulous':", "Very careful", "Careless", "Quick", "Lazy", SYN('Meticulous', 'نہایت باریک بین'), "Meticulous = نہایت باریک بین — Very careful = بہت محتاط"],
+  ["Choose the synonym of 'Obsolete':", "Outdated", "Modern", "New", "Popular", SYN('Obsolete', 'متروک'), "Obsolete = متروک — Outdated = پرانا، فرسودہ"],
+  ["Choose the synonym of 'Pious':", "Devout", "Wicked", "Cruel", "Proud", SYN('Pious', 'پرہیزگار'), "Pious = پرہیزگار — Devout = دیندار، متقی"],
+  ["Choose the synonym of 'Prudent':", "Wise", "Foolish", "Reckless", "Rash", SYN('Prudent', 'دور اندیش، دانشمند'), "Prudent = دور اندیش، دانشمند — Wise = عقلمند"],
+  ["Choose the synonym of 'Reluctant':", "Unwilling", "Eager", "Ready", "Happy", SYN('Reluctant', 'ہچکچانے والا'), "Reluctant = ہچکچانے والا — Unwilling = آمادہ نہ ہونا"],
+  ["Choose the synonym of 'Vacant':", "Empty", "Full", "Busy", "Crowded", SYN('Vacant', 'خالی'), "Vacant = خالی — Empty = خالی"],
+  ["Choose the synonym of 'Zeal':", "Enthusiasm", "Laziness", "Fear", "Anger", SYN('Zeal', 'جوش و جذبہ'), "Zeal = جوش و جذبہ — Enthusiasm = جوش، شوق"],
+  ["Choose the synonym of 'Ample':", "Sufficient", "Insufficient", "Little", "Narrow", SYN('Ample', 'وافر، کافی'), "Ample = وافر، کافی — Sufficient = کافی"],
+  ["Choose the synonym of 'Commence':", "Begin", "End", "Stop", "Delay", SYN('Commence', 'شروع کرنا'), "Commence = شروع کرنا — Begin = آغاز کرنا"],
+  ["Choose the synonym of 'Conceal':", "Hide", "Show", "Reveal", "Open", SYN('Conceal', 'چھپانا'), "Conceal = چھپانا — Hide = چھپانا"],
+  ["Choose the synonym of 'Endeavour':", "Attempt", "Rest", "Failure", "Escape", SYN('Endeavour', 'کوشش، جدوجہد'), "Endeavour = کوشش، جدوجہد — Attempt = کوشش"],
+  ["Choose the synonym of 'Fragile':", "Delicate", "Strong", "Solid", "Heavy", SYN('Fragile', 'نازک، جلد ٹوٹنے والا'), "Fragile = نازک، جلد ٹوٹنے والا — Delicate = نازک"],
+  ["Choose the synonym of 'Ponder':", "Think deeply", "Forget", "Run", "Ignore", SYN('Ponder', 'غور کرنا'), "Ponder = غور کرنا — Think deeply = گہرائی سے سوچنا"],
+  ["Choose the synonym of 'Vivid':", "Bright", "Dull", "Faint", "Pale", SYN('Vivid', 'واضح، شوخ'), "Vivid = واضح، شوخ — Bright = چمکدار، روشن"],
+  ["Choose the synonym of 'Benevolent':", "Kind", "Cruel", "Selfish", "Greedy", SYN('Benevolent', 'مہربان، فیاض'), "Benevolent = مہربان، فیاض — Kind = مہربان، رحم دل"],
+
+  // Antonyms
+  ["Choose the antonym of 'Ancient':", "Modern", "Old", "Antique", "Historic", ANT('Ancient', 'قدیم'), "Ancient = قدیم ↔ Modern = جدید"],
+  ["Choose the antonym of 'Expand':", "Contract", "Enlarge", "Extend", "Grow", ANT('Expand', 'پھیلنا'), "Expand = پھیلنا ↔ Contract = سکڑنا"],
+  ["Choose the antonym of 'Generous':", "Stingy", "Kind", "Liberal", "Charitable", ANT('Generous', 'سخی'), "Generous = سخی ↔ Stingy = کنجوس"],
+  ["Choose the antonym of 'Humble':", "Arrogant", "Modest", "Polite", "Simple", ANT('Humble', 'عاجز، منکسر'), "Humble = عاجز، منکسر ↔ Arrogant = مغرور، متکبر"],
+  ["Choose the antonym of 'Victory':", "Defeat", "Success", "Triumph", "Win", ANT('Victory', 'فتح'), "Victory = فتح ↔ Defeat = شکست"],
+  ["Choose the antonym of 'Optimist':", "Pessimist", "Realist", "Idealist", "Activist", ANT('Optimist', 'پرامید شخص'), "Optimist = پرامید شخص ↔ Pessimist = مایوس شخص"],
+  ["Choose the antonym of 'Accept':", "Reject", "Receive", "Take", "Admit", ANT('Accept', 'قبول کرنا'), "Accept = قبول کرنا ↔ Reject = رد کرنا"],
+  ["Choose the antonym of 'Increase':", "Decrease", "Grow", "Raise", "Rise", ANT('Increase', 'اضافہ'), "Increase = اضافہ ↔ Decrease = کمی"],
+  ["Choose the antonym of 'Artificial':", "Natural", "Fake", "Synthetic", "Man-made", ANT('Artificial', 'مصنوعی'), "Artificial = مصنوعی ↔ Natural = قدرتی"],
+  ["Choose the antonym of 'Barren':", "Fertile", "Dry", "Empty", "Useless", ANT('Barren', 'بنجر'), "Barren = بنجر ↔ Fertile = زرخیز"],
+  ["Choose the antonym of 'Transparent':", "Opaque", "Clear", "Thin", "Bright", ANT('Transparent', 'شفاف'), "Transparent = شفاف ↔ Opaque = غیر شفاف"],
+  ["Choose the antonym of 'Temporary':", "Permanent", "Short", "Brief", "Passing", ANT('Temporary', 'عارضی'), "Temporary = عارضی ↔ Permanent = مستقل"],
+  ["Choose the antonym of 'Superior':", "Inferior", "Better", "Higher", "Senior", ANT('Superior', 'برتر، اعلیٰ'), "Superior = برتر، اعلیٰ ↔ Inferior = کمتر، ادنیٰ"],
+  ["Choose the antonym of 'Maximum':", "Minimum", "Most", "Greatest", "Highest", ANT('Maximum', 'زیادہ سے زیادہ'), "Maximum = زیادہ سے زیادہ ↔ Minimum = کم سے کم"],
+  ["Choose the antonym of 'Shallow':", "Deep", "Thin", "Low", "Flat", ANT('Shallow', 'کم گہرا، اتھلا'), "Shallow = کم گہرا، اتھلا ↔ Deep = گہرا"],
+  ["Choose the antonym of 'Guilty':", "Innocent", "Criminal", "Wrong", "Blamed", ANT('Guilty', 'قصوروار'), "Guilty = قصوروار ↔ Innocent = بے قصور"],
+  ["Choose the antonym of 'Courage':", "Cowardice", "Bravery", "Valour", "Boldness", ANT('Courage', 'بہادری'), "Courage = بہادری ↔ Cowardice = بزدلی"],
+  ["Choose the antonym of 'Import':", "Export", "Bring", "Buy", "Carry", ANT('Import', 'درآمد'), "Import = درآمد ↔ Export = برآمد"],
+  ["Choose the antonym of 'Praise':", "Criticize", "Admire", "Appreciate", "Honour", ANT('Praise', 'تعریف کرنا'), "Praise = تعریف کرنا ↔ Criticize = تنقید کرنا"],
+  ["Choose the antonym of 'Sharp':", "Blunt", "Keen", "Pointed", "Edged", ANT('Sharp', 'تیز'), "Sharp = تیز ↔ Blunt = کند"],
+  ["Choose the antonym of 'Arrive':", "Depart", "Reach", "Come", "Enter", ANT('Arrive', 'پہنچنا'), "Arrive = پہنچنا ↔ Depart = روانہ ہونا"],
+
+  // Grammar
+  ["She ___ to school every day.", "goes", "go", "going", "gone", "وہ ہر روز اسکول ___ ہے۔", "goes = جاتی ہے — He/She/It کے ساتھ Present Indefinite میں فعل پر s/es لگتا ہے۔"],
+  ["They ___ playing cricket right now.", "are", "is", "was", "be", "وہ اس وقت کرکٹ کھیل ___ ہیں۔", "are = رہے ہیں — They کے ساتھ are آتا ہے (Present Continuous)۔"],
+  ["I have been living here ___ 2010.", "since", "for", "from", "by", "میں 2010 ___ یہاں رہ رہا ہوں۔", "since = سے — وقت کے مقررہ نقطے (جیسے 2010، پیر) کے ساتھ since آتا ہے۔"],
+  ["He has been waiting ___ two hours.", "for", "since", "from", "by", "وہ دو گھنٹے ___ انتظار کر رہا ہے۔", "for = سے — وقت کی مدت (جیسے دو گھنٹے، تین دن) کے ساتھ for آتا ہے۔"],
+  ["He is ___ honest man.", "an", "a", "the", "no article", "وہ ایک ایماندار آدمی ہے۔", "an — honest میں h خاموش ہے، آواز vowel (آ) سے شروع ہوتی ہے، اس لیے an۔"],
+  ["She studies at ___ university in Lahore.", "a", "an", "the", "no article", "وہ لاہور کی ایک یونیورسٹی میں پڑھتی ہے۔", "a — university کی آواز 'یو' (consonant sound) سے شروع ہوتی ہے، اس لیے a۔"],
+  ["Neither Ali nor his friends ___ present.", "were", "was", "is", "has", "نہ علی اور نہ اس کے دوست حاضر ___۔", "were = تھے — neither…nor میں فعل قریب والے فاعل (friends = جمع) کے مطابق آتا ہے۔"],
+  ["Each of the students ___ a book.", "has", "have", "are having", "were", "ہر طالب علم کے پاس ایک کتاب ___۔", "has = ہے — Each واحد شمار ہوتا ہے، اس لیے has۔"],
+  ["If I ___ a bird, I would fly.", "were", "am", "was being", "be", "اگر میں پرندہ ہوتا تو اڑ جاتا۔", "were — فرضی یا ناممکن بات میں ہر فاعل کے ساتھ were آتا ہے۔"],
+  ["He is good ___ mathematics.", "at", "in", "on", "with", "وہ ریاضی ___ اچھا ہے۔", "at = میں — good at یعنی کسی کام میں ماہر ہونا۔"],
+  ["She is afraid ___ dogs.", "of", "from", "with", "by", "وہ کتوں ___ ڈرتی ہے۔", "of = سے — afraid of یعنی کسی چیز سے ڈرنا۔"],
+  ["Passive voice of 'She writes a letter' is:", "A letter is written by her.", "A letter was written by her.", "A letter has been written by her.", "A letter is being written by her.", "'وہ خط لکھتی ہے' کا Passive Voice کیا ہوگا؟", "خط اس کے ذریعے لکھا جاتا ہے — Present Indefinite کے Passive میں is/am/are + فعل کی تیسری فارم۔"],
+  ["Passive voice of 'They are building a house' is:", "A house is being built by them.", "A house is built by them.", "A house was built by them.", "A house has been built by them.", "'وہ گھر بنا رہے ہیں' کا Passive Voice کیا ہوگا؟", "گھر ان کے ذریعے بنایا جا رہا ہے — Continuous کے Passive میں is/are + being + تیسری فارم۔"],
+  ["Indirect speech of: He said, 'I am tired.'", "He said that he was tired.", "He said that I am tired.", "He says he is tired.", "He said that he is being tired.", "اس نے کہا، 'میں تھکا ہوا ہوں۔' — اس کا Indirect Speech کیا ہوگا؟", "اس نے کہا کہ وہ تھکا ہوا تھا — Indirect میں I بدل کر he اور am بدل کر was ہو جاتا ہے۔"],
+  ["What is the past tense of 'go'?", "went", "gone", "goes", "going", "'go' (جانا) کی ماضی (Past) فارم کیا ہے؟", "went = گیا (go – went – gone)"],
+  ["What is the past participle of 'write'?", "written", "wrote", "writing", "writes", "'write' (لکھنا) کی تیسری فارم (Past Participle) کیا ہے؟", "written = لکھا ہوا (write – wrote – written)"],
+  ["What is the plural of 'child'?", "children", "childs", "childes", "childrens", "'child' (بچہ) کی جمع کیا ہے؟", "children = بچے"],
+  ["What is the plural of 'mouse'?", "mice", "mouses", "mices", "mouse", "'mouse' (چوہا) کی جمع کیا ہے؟", "mice = چوہے"],
+  ["What is the plural of 'criterion'?", "criteria", "criterions", "criterias", "criterion", "'criterion' (معیار) کی جمع کیا ہے؟", "criteria = معیارات"],
+  ["What is the plural of 'phenomenon'?", "phenomena", "phenomenons", "phenomenas", "phenomeni", "'phenomenon' (مظہر) کی جمع کیا ہے؟", "phenomena = مظاہر"],
+  ["What is the comparative form of 'good'?", "better", "gooder", "best", "more good", "'good' (اچھا) کی Comparative (تقابلی) فارم کیا ہے؟", "better = زیادہ اچھا (good – better – best)"],
+  ["What is the superlative form of 'bad'?", "worst", "baddest", "worse", "most bad", "'bad' (برا) کی Superlative (سب سے زیادہ) فارم کیا ہے؟", "worst = سب سے برا (bad – worse – worst)"],
+  ["In 'The cat sleeps', which word is the noun?", "cat", "The", "sleeps", "None", "'The cat sleeps' (بلی سوتی ہے) میں اسم (Noun) کون سا ہے؟", "cat = بلی — جانور کا نام ہے، اس لیے اسم ہے۔"],
+  ["The word 'quickly' is a/an:", "Adverb", "Adjective", "Noun", "Verb", "لفظ 'quickly' (جلدی سے) کیا ہے؟", "Adverb = متعلق فعل — بتاتا ہے کہ کام کیسے ہوا۔"],
+  ["The word 'beautiful' is a/an:", "Adjective", "Adverb", "Noun", "Pronoun", "لفظ 'beautiful' (خوبصورت) کیا ہے؟", "Adjective = صفت — کسی اسم کی خوبی بیان کرتا ہے۔"],
+  ["In 'Oh! What a lovely day', the word 'Oh' is a/an:", "Interjection", "Conjunction", "Preposition", "Pronoun", "'Oh! What a lovely day' (واہ! کتنا پیارا دن ہے) میں 'Oh' کیا ہے؟", "Interjection = حرفِ فجائیہ — اچانک جذبات (خوشی، حیرت) ظاہر کرتا ہے۔"],
+  ["Choose the correct sentence:", "He doesn't know the answer.", "He don't know the answer.", "He not know the answer.", "He doesn't knows the answer.", SENTENCE('وہ جواب نہیں جانتا'), "وہ جواب نہیں جانتا — He کے ساتھ doesn't آتا ہے اور اس کے بعد فعل کی پہلی فارم (know)۔"],
+  ["Choose the correct sentence:", "She and I went to the market.", "Her and me went to the market.", "She and me went to the market.", "Me and her went to the market.", SENTENCE('میں اور وہ بازار گئے'), "میں اور وہ بازار گئے — فاعل کی جگہ She اور I (subject pronouns) آتے ہیں، her/me نہیں۔"],
+
+  // Spelling
+  ["Choose the correct spelling:", "Necessary", "Neccessary", "Necesary", "Neccesary", SPELL('ضروری'), "Necessary = ضروری"],
+  ["Choose the correct spelling:", "Accommodate", "Accomodate", "Acommodate", "Acomodate", SPELL('جگہ دینا، گنجائش رکھنا'), "Accommodate = جگہ دینا، گنجائش رکھنا"],
+  ["Choose the correct spelling:", "Receive", "Recieve", "Receeve", "Riceive", SPELL('وصول کرنا'), "Receive = وصول کرنا"],
+  ["Choose the correct spelling:", "Separate", "Seperate", "Separete", "Saparate", SPELL('الگ، جدا'), "Separate = الگ، جدا"],
+  ["Choose the correct spelling:", "Embarrass", "Embarass", "Embaras", "Emberrass", SPELL('شرمندہ کرنا'), "Embarrass = شرمندہ کرنا"],
+
+  // Idioms
+  ["'A piece of cake' means:", "Very easy", "A sweet dish", "Very difficult", "A small part", IDIOM('A piece of cake', 'کیک کا ایک ٹکڑا'), "بہت آسان کام — بائیں ہاتھ کا کھیل"],
+  ["'Break the ice' means:", "Start a conversation", "Break something", "Feel cold", "End a friendship", IDIOM('Break the ice', 'برف توڑنا'), "بات چیت شروع کرنا، جھجک ختم کرنا"],
+  ["'Once in a blue moon' means:", "Very rarely", "Every night", "Every month", "Very often", IDIOM('Once in a blue moon', 'نیلے چاند پر ایک بار'), "بہت کم، کبھی کبھار — عید کا چاند ہونا"],
+  ["'Hit the nail on the head' means:", "Say exactly the right thing", "Hurt someone", "Do carpentry", "Make a mistake", IDIOM('Hit the nail on the head', 'کیل کے سر پر ٹھیک چوٹ لگانا'), "بالکل درست بات کہنا"],
+  ["'Spill the beans' means:", "Reveal a secret", "Waste food", "Cook beans", "Make a mess", IDIOM('Spill the beans', 'پھلیاں گرا دینا'), "راز فاش کرنا، بھانڈا پھوڑنا"],
+  ["'Burn the midnight oil' means:", "Work or study late at night", "Waste fuel", "Light a lamp", "Sleep early", IDIOM('Burn the midnight oil', 'آدھی رات کا تیل جلانا'), "رات گئے تک محنت کرنا یا پڑھنا"],
+  ["'Under the weather' means:", "Feeling ill", "Standing in rain", "Very happy", "Outdoors", IDIOM('Under the weather', 'موسم کے نیچے'), "طبیعت خراب ہونا، بیمار محسوس کرنا"],
+  ["'Bite the bullet' means:", "Face a difficult situation bravely", "Get shot", "Eat quickly", "Avoid a problem", IDIOM('Bite the bullet', 'گولی کو دانتوں میں دبانا'), "مشکل حالات کا ہمت سے سامنا کرنا"],
+  ["'Cry over spilt milk' means:", "Regret what cannot be undone", "Waste milk", "Cry loudly", "Feel hungry", IDIOM('Cry over spilt milk', 'گرے ہوئے دودھ پر رونا'), "گزری ہوئی بات پر پچھتانا — اب پچھتائے کیا ہوت جب چڑیاں چگ گئیں کھیت"],
+  ["'A blessing in disguise' means:", "Something good that first seemed bad", "A hidden enemy", "A secret gift", "A bad surprise", IDIOM('A blessing in disguise', 'بھیس میں چھپی ہوئی نعمت'), "بظاہر نقصان میں چھپی ہوئی بھلائی"],
+
+  // One-word substitution
+  ["One who knows everything:", "Omniscient", "Omnipotent", "Omnipresent", "Optimist", "وہ جو سب کچھ جانتا ہو:", "Omniscient = سب کچھ جاننے والا، عالمِ کل"],
+  ["One who cannot read or write:", "Illiterate", "Ignorant", "Innocent", "Illegal", "وہ شخص جو پڑھ لکھ نہ سکتا ہو:", "Illiterate = ان پڑھ"],
+  ["A person who does not believe in God:", "Atheist", "Theist", "Pessimist", "Agnostic", "وہ شخص جو خدا پر یقین نہ رکھتا ہو:", "Atheist = ملحد، خدا کا منکر"],
+  ["The life story of a person written by himself:", "Autobiography", "Biography", "Novel", "Memoir", "کسی شخص کی اپنی لکھی ہوئی داستانِ حیات:", "Autobiography = آپ بیتی، خود نوشت"],
+  ["A place where birds are kept:", "Aviary", "Apiary", "Aquarium", "Zoo", "وہ جگہ جہاں پرندے رکھے جاتے ہیں:", "Aviary = پرندہ خانہ"],
+  ["One who loves books:", "Bibliophile", "Philanthropist", "Bibliographer", "Linguist", "کتابوں سے محبت کرنے والا:", "Bibliophile = کتاب دوست"],
+  ["Fear of heights:", "Acrophobia", "Hydrophobia", "Claustrophobia", "Xenophobia", "اونچائی کا خوف:", "Acrophobia = بلندی کا خوف"],
+  ["That which cannot be seen:", "Invisible", "Illegible", "Inaudible", "Incredible", "وہ چیز جو دیکھی نہ جا سکے:", "Invisible = نظر نہ آنے والا، غیر مرئی"],
+  ["A speech made without preparation:", "Extempore", "Lecture", "Sermon", "Recital", "بغیر تیاری کے کی گئی تقریر:", "Extempore = فی البدیہہ (بغیر تیاری کے)"],
+  ["A person who speaks two languages:", "Bilingual", "Biennial", "Bilateral", "Bicameral", "وہ شخص جو دو زبانیں بولتا ہو:", "Bilingual = دو زبانیں بولنے والا"],
+  ["The killing of a king:", "Regicide", "Homicide", "Genocide", "Suicide", "بادشاہ کا قتل:", "Regicide = بادشاہ کا قتل"],
+  ["A substance that kills germs on the skin:", "Antiseptic", "Antibiotic", "Anaesthetic", "Antidote", "وہ دوا جو جلد پر جراثیم کو مارے:", "Antiseptic = جراثیم کش دوا"],
+
+  // Comprehension
+  ["Read: 'Farmers start their work early in the morning.' When do farmers start work?", "Early in the morning", "At night", "In the afternoon", "At noon", "پڑھیں: 'کسان صبح سویرے اپنا کام شروع کرتے ہیں۔' کسان کام کب شروع کرتے ہیں؟", "صبح سویرے"],
+  ["Read: 'Ali missed the bus, so he walked to school and reached late.' Why was Ali late?", "He missed the bus", "He was ill", "It was raining", "He woke up late", "پڑھیں: 'علی کی بس چھوٹ گئی، اس لیے وہ پیدل اسکول گیا اور دیر سے پہنچا۔' علی کو دیر کیوں ہوئی؟", "اس کی بس چھوٹ گئی تھی"],
+  ["Read: 'Despite the heavy rain, the match continued.' The word 'despite' means:", "In spite of", "Because of", "Due to", "Before", "پڑھیں: 'تیز بارش کے باوجود میچ جاری رہا۔' لفظ 'despite' کا مطلب کیا ہے؟", "In spite of = کے باوجود"],
+  ["Read: 'Water is essential for life; without it, no living thing can survive.' What is the main idea?", "Water is necessary for life", "Water is dangerous", "Living things don't need water", "Water is only for plants", "پڑھیں: 'پانی زندگی کے لیے ضروری ہے، اس کے بغیر کوئی جاندار زندہ نہیں رہ سکتا۔' مرکزی خیال کیا ہے؟", "پانی زندگی کے لیے ضروری ہے"],
+  ["Read: 'The library is quiet, so students study there.' Why do students study in the library?", "Because it is quiet", "Because it is big", "Because it is near", "Because it has food", "پڑھیں: 'لائبریری پرسکون ہے، اس لیے طلبہ وہاں پڑھتے ہیں۔' طلبہ لائبریری میں کیوں پڑھتے ہیں؟", "کیونکہ وہ پرسکون ہے"],
+  ["Read: 'Sara saved money for months to buy a bicycle.' What does this show about Sara?", "She is patient and careful with money", "She is careless", "She dislikes bicycles", "She is lazy", "پڑھیں: 'سارہ نے سائیکل خریدنے کے لیے کئی مہینے پیسے جمع کیے۔' اس سے سارہ کے بارے میں کیا پتا چلتا ہے؟", "وہ صابر ہے اور پیسوں کے معاملے میں محتاط ہے"],
+];
+
+export default english;

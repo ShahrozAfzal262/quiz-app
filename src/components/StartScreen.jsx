@@ -40,89 +40,100 @@ export default function StartScreen({ questionBank, initial, onStart, onViewProg
   };
 
   return (
-    <div className="card">
-      <h2>Welcome to the Quiz!</h2>
-      <p className="muted">Fill in the details and start the quiz.</p>
+    <div className="card start-card">
+      <div className="start-head">
+        <h2>Welcome to the Quiz!</h2>
+        <p className="muted">Fill in the details and start the quiz.</p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="form">
-        <label>
-          Your Name
-          <input
-            type="text"
-            value={name}
-            placeholder="Enter your name"
-            onChange={(e) => { setName(e.target.value); setError(''); }}
-          />
-        </label>
+      <div className="start-layout">
+        <form onSubmit={handleSubmit} className="form">
+          <div className="form-row">
+            <label>
+              Your Name
+              <input
+                type="text"
+                value={name}
+                placeholder="Enter your name"
+                onChange={(e) => { setName(e.target.value); setError(''); }}
+              />
+            </label>
 
-        <label>
-          Category
-          <select value={category} onChange={(e) => { setCategory(e.target.value); setError(''); }}>
-            {categories.map((c) => (
-              <option key={c} value={c}>{c} ({questionBank[c].length} MCQs)</option>
-            ))}
-          </select>
-        </label>
-
-        <CategoryStats stats={stats} />
-        <button type="button" className="btn btn-outline" onClick={() => onViewProgress(category)}>
-          📊 See attempted &amp; remaining MCQs
-        </button>
-
-        <div className="field">
-          <span className="field-label">Which MCQs?</span>
-          <div className="modes">
-            {MODES.map((m) => {
-              const n = availableFor[m.value];
-              return (
-                <button
-                  type="button"
-                  key={m.value}
-                  className={`mode ${mode === m.value ? 'mode-active' : ''}`}
-                  onClick={() => { setMode(m.value); setError(''); }}
-                  title={m.hint}
-                >
-                  {m.label}
-                  <small>{m.value === 'next' ? `${n} left in this round` : `${n} available`}</small>
-                </button>
-              );
-            })}
+            <label>
+              Category
+              <select value={category} onChange={(e) => { setCategory(e.target.value); setError(''); }}>
+                {categories.map((c) => (
+                  <option key={c} value={c}>{c} ({questionBank[c].length} MCQs)</option>
+                ))}
+              </select>
+            </label>
           </div>
-        </div>
 
-        <label>
-          Number of Questions
-          <select value={count} onChange={(e) => setCount(Number(e.target.value))}>
-            <option value={10}>10</option>
-            <option value={20}>20</option>
-            <option value={30}>30</option>
-          </select>
-        </label>
-        {mode === 'next' && (
-          <div className="next-info">
-            ▶ Next quiz: <strong>MCQ {position + 1} to {nextEnd}</strong> of {total}
-            {rounds > 0 && <> · Round {rounds + 1} (completed {rounds} time{rounds > 1 ? 's' : ''})</>}
-            {nextEnd === total && <><br />This is the last part — after it, MCQs start again from 1.</>}
+          <div className="field">
+            <span className="field-label">Which MCQs?</span>
+            <div className="modes">
+              {MODES.map((m) => {
+                const n = availableFor[m.value];
+                return (
+                  <button
+                    type="button"
+                    key={m.value}
+                    className={`mode ${mode === m.value ? 'mode-active' : ''}`}
+                    onClick={() => { setMode(m.value); setError(''); }}
+                    title={m.hint}
+                  >
+                    {m.label}
+                    <small>{m.value === 'next' ? `${n} left in this round` : `${n} available`}</small>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        )}
-        {mode !== 'next' && available > 0 && available < count && (
-          <span className="muted">Only {available} MCQs available in this mode — the quiz will have {available} questions.</span>
-        )}
 
-        <label>
-          Time per Question
-          <select value={timePerQuestion} onChange={(e) => setTimePerQuestion(Number(e.target.value))}>
-            <option value={10}>10 seconds</option>
-            <option value={15}>15 seconds</option>
-            <option value={30}>30 seconds</option>
-          </select>
-        </label>
+          <div className="form-row">
+            <label>
+              Number of Questions
+              <select value={count} onChange={(e) => setCount(Number(e.target.value))}>
+                <option value={10}>10</option>
+                <option value={20}>20</option>
+                <option value={30}>30</option>
+              </select>
+            </label>
 
-        {error && <span className="error">{error}</span>}
-        <button type="submit" className="btn btn-primary">Start Quiz 🚀</button>
-      </form>
+            <label>
+              Time per Question
+              <select value={timePerQuestion} onChange={(e) => setTimePerQuestion(Number(e.target.value))}>
+                <option value={10}>10 seconds</option>
+                <option value={15}>15 seconds</option>
+                <option value={30}>30 seconds</option>
+              </select>
+            </label>
+          </div>
 
-      <HighScores />
+          {mode === 'next' && (
+            <div className="next-info">
+              ▶ Next quiz: <strong>MCQ {position + 1} to {nextEnd}</strong> of {total}
+              {rounds > 0 && <> · Round {rounds + 1} (completed {rounds} time{rounds > 1 ? 's' : ''})</>}
+              {nextEnd === total && <><br />This is the last part — after it, MCQs start again from 1.</>}
+            </div>
+          )}
+          {mode !== 'next' && available > 0 && available < count && (
+            <span className="muted">Only {available} MCQs available in this mode — the quiz will have {available} questions.</span>
+          )}
+
+          {error && <span className="error">{error}</span>}
+          <button type="submit" className="btn btn-primary btn-start">Start Quiz 🚀</button>
+        </form>
+
+        <aside className="start-side">
+          <h3 className="side-title">📚 {category}</h3>
+          <CategoryStats stats={stats} />
+          <button type="button" className="btn btn-outline" onClick={() => onViewProgress(category)}>
+            📊 See attempted &amp; remaining MCQs
+          </button>
+          <HighScores />
+        </aside>
+      </div>
     </div>
   );
 }

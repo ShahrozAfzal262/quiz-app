@@ -1,11 +1,18 @@
-import { useState } from 'react';
-import Header from './components/Header';
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import StartScreen from './components/StartScreen';
 import Quiz from './components/Quiz';
 import Result from './components/Result';
 import Review from './components/Review';
 import ProgressScreen from './components/ProgressScreen';
+import HomePage from './pages/HomePage';
+import CategoryPage from './pages/CategoryPage';
+import SearchPage from './pages/SearchPage';
+import AboutPage from './pages/AboutPage';
 import questionBank from './data/questions';
+import { findCategory, slugOf } from './data/categoryInfo';
+import { useRoute, navigate } from './router';
 import {
   loadProgress, getStatus, getStats, saveResults, getPosition, advancePosition,
 } from './progress';
@@ -22,12 +29,26 @@ function shuffle(list) {
 }
 
 export default function App() {
-  // screens: start | quiz | result | review | progress
+  const route = useRoute();
+  const [page, param, pageNumber] = route;
+  // screens inside the quiz page: start | quiz | result | review
   const [screen, setScreen] = useState('start');
   const [settings, setSettings] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
   const [roundCompleted, setRoundCompleted] = useState(false);
+
+  // Leaving the quiz page ends the quiz (answers given so far are already saved).
+  useEffect(() => setScreen('start'), [route]);
+
+  const category = findCategory(param);
+  let title = 'MCQs practice and tests';
+  if (page === 'mcqs' && category) title = `${category.name} MCQs`;
+  else if (page === 'quiz') title = 'Take a test';
+  else if (page === 'progress') title = 'My progress';
+  else if (page === 'search') title = 'Search';
+  else if (page === 'about') title = 'About';
+  useEffect(() => { document.title = `${title} | QuizMaster`; }, [title]);
 
   const startQuiz = (config) => {
     const list = questionBank[config.category];
@@ -90,50 +111,69 @@ export default function App() {
   };
 
   const restart = () => startQuiz(settings);
-  const goHome = () => setScreen('start');
+  // Needed when a "Take Test" link is clicked while already on the quiz page.
+  const goToStart = () => setScreen('start');
+
+  const renderQuiz = () => {
+    if (screen === 'quiz') {
+      return <Quiz questions={questions} settings={settings} onAnswer={saveAnswer} onFinish={finishQuiz} />;
+    }
+    if (screen === 'result') {
+      return (
+        <Result
+          settings={settings}
+          questions={questions}
+          answers={answers}
+          categoryStats={getStats(loadProgress(), questionBank[settings.category])}
+          roundCompleted={roundCompleted}
+          totalInCategory={questionBank[settings.category].length}
+          onRestart={restart}
+          onReview={() => setScreen('review')}
+          onHome={() => navigate('/')}
+        />
+      );
+    }
+    if (screen === 'review') {
+      return <Review questions={questions} answers={answers} onBack={() => setScreen('result')} />;
+    }
+    return (
+      <StartScreen
+        key={param}
+        questionBank={questionBank}
+        initial={{ ...settings, ...(category && { category: category.name }) }}
+        onStart={startQuiz}
+        onViewProgress={(name) => navigate(`/progress/${slugOf(name)}`)}
+      />
+    );
+  };
+
+  const renderPage = () => {
+    if (page === 'mcqs' && category) {
+      return <CategoryPage key={category.slug} category={category} page={pageNumber} />;
+    }
+    if (page === 'search') return <SearchPage key={param} query={param || ''} />;
+    if (page === 'about') return <AboutPage />;
+    if (page === 'quiz') return <div className="container">{renderQuiz()}</div>;
+    if (page === 'progress') {
+      return (
+        <div className="container">
+          <ProgressScreen
+            key={param}
+            questionBank={questionBank}
+            initialCategory={category?.name}
+            onBack={() => navigate(param ? `/quiz/${param}` : '/')}
+          />
+        </div>
+      );
+    }
+    return <HomePage onQuizLink={goToStart} />;
+  };
 
   return (
     <div className="app">
-      <Header onHome={goHome} />
-      <main className="container">
-        {screen === 'start' && (
-          <StartScreen
-            questionBank={questionBank}
-            initial={settings}
-            onStart={startQuiz}
-            onViewProgress={(category) => {
-              setSettings((s) => ({ ...s, category }));
-              setScreen('progress');
-            }}
-          />
-        )}
-        {screen === 'progress' && (
-          <ProgressScreen
-            questionBank={questionBank}
-            initialCategory={settings?.category}
-            onBack={goHome}
-          />
-        )}
-        {screen === 'quiz' && (
-          <Quiz questions={questions} settings={settings} onAnswer={saveAnswer} onFinish={finishQuiz} />
-        )}
-        {screen === 'result' && (
-          <Result
-            settings={settings}
-            questions={questions}
-            answers={answers}
-            categoryStats={getStats(loadProgress(), questionBank[settings.category])}
-            roundCompleted={roundCompleted}
-            totalInCategory={questionBank[settings.category].length}
-            onRestart={restart}
-            onReview={() => setScreen('review')}
-            onHome={goHome}
-          />
-        )}
-        {screen === 'review' && (
-          <Review questions={questions} answers={answers} onBack={() => setScreen('result')} />
-        )}
-      </main>
+      <Navbar route={route} onQuizLink={goToStart} />
+      <main>{renderPage()}</main>
+      <Footer onQuizLink={goToStart} />
     </div>
   );
 }

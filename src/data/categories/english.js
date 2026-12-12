@@ -5,6 +5,9 @@ const ANT = (w, m) => `'${w}' (${m}) کا متضاد (الٹ) لفظ منتخب 
 const IDIOM = (w, m) => `محاورہ '${w}' (لفظی معنی: ${m}) کا مطلب کیا ہے؟`;
 const SPELL = (m) => `درست ہجے (اسپیلنگ) منتخب کریں — لفظ کا مطلب: ${m}`;
 const SENTENCE = (m) => `درست جملہ منتخب کریں — جملے کا مطلب: ${m}`;
+// Short forms: syn/ant(word, Urdu meaning, answer, Urdu meaning of answer, ...wrong options)
+const syn = (w, m, a, am, ...wrong) => [`Choose the synonym of '${w}':`, a, ...wrong, SYN(w, m), `${w} = ${m} — ${a} = ${am}`];
+const ant = (w, m, a, am, ...wrong) => [`Choose the antonym of '${w}':`, a, ...wrong, ANT(w, m), `${w} = ${m} ↔ ${a} = ${am}`];
 
 const english = [
   // Synonyms
@@ -127,6 +130,118 @@ const english = [
   ["Read: 'Water is essential for life; without it, no living thing can survive.' What is the main idea?", "Water is necessary for life", "Water is dangerous", "Living things don't need water", "Water is only for plants", "پڑھیں: 'پانی زندگی کے لیے ضروری ہے، اس کے بغیر کوئی جاندار زندہ نہیں رہ سکتا۔' مرکزی خیال کیا ہے؟", "پانی زندگی کے لیے ضروری ہے"],
   ["Read: 'The library is quiet, so students study there.' Why do students study in the library?", "Because it is quiet", "Because it is big", "Because it is near", "Because it has food", "پڑھیں: 'لائبریری پرسکون ہے، اس لیے طلبہ وہاں پڑھتے ہیں۔' طلبہ لائبریری میں کیوں پڑھتے ہیں؟", "کیونکہ وہ پرسکون ہے"],
   ["Read: 'Sara saved money for months to buy a bicycle.' What does this show about Sara?", "She is patient and careful with money", "She is careless", "She dislikes bicycles", "She is lazy", "پڑھیں: 'سارہ نے سائیکل خریدنے کے لیے کئی مہینے پیسے جمع کیے۔' اس سے سارہ کے بارے میں کیا پتا چلتا ہے؟", "وہ صابر ہے اور پیسوں کے معاملے میں محتاط ہے"],
+
+  // More synonyms
+  syn('Adversity', 'مصیبت، مشکل حالات', 'Hardship', 'سختی، تکلیف', 'Comfort', 'Luck', 'Wealth'),
+  syn('Amiable', 'خوش اخلاق', 'Friendly', 'دوستانہ', 'Rude', 'Cruel', 'Silent'),
+  syn('Arduous', 'کٹھن', 'Difficult', 'مشکل', 'Easy', 'Short', 'Pleasant'),
+  syn('Audacious', 'نڈر، بے باک', 'Daring', 'دلیر', 'Timid', 'Quiet', 'Careful'),
+  syn('Brief', 'مختصر', 'Short', 'چھوٹا، مختصر', 'Long', 'Wide', 'Heavy'),
+  syn('Calamity', 'آفت', 'Disaster', 'تباہی، آفت', 'Blessing', 'Festival', 'Success'),
+  syn('Compassion', 'ہمدردی', 'Sympathy', 'ہمدردی، رحم', 'Hatred', 'Anger', 'Envy'),
+  syn('Deceive', 'دھوکا دینا', 'Cheat', 'دھوکا دینا', 'Help', 'Trust', 'Guide'),
+  syn('Eradicate', 'جڑ سے ختم کرنا', 'Eliminate', 'ختم کرنا', 'Plant', 'Protect', 'Increase'),
+  syn('Famous', 'مشہور', 'Renowned', 'نامور', 'Unknown', 'Hidden', 'Ordinary'),
+  syn('Gigantic', 'دیو قامت', 'Enormous', 'بہت بڑا', 'Tiny', 'Weak', 'Thin'),
+  syn('Hinder', 'رکاوٹ ڈالنا', 'Obstruct', 'راستہ روکنا', 'Assist', 'Allow', 'Encourage'),
+  syn('Impartial', 'غیر جانبدار', 'Fair', 'منصفانہ', 'Biased', 'Unjust', 'Selfish'),
+  syn('Lethal', 'مہلک', 'Deadly', 'جان لیوا', 'Harmless', 'Healthy', 'Safe'),
+  syn('Mandatory', 'لازمی', 'Compulsory', 'لازمی', 'Optional', 'Voluntary', 'Useless'),
+  syn('Novice', 'نوآموز، اناڑی', 'Beginner', 'نیا سیکھنے والا', 'Expert', 'Teacher', 'Master'),
+  syn('Persuade', 'قائل کرنا', 'Convince', 'قائل کرنا', 'Prevent', 'Forbid', 'Confuse'),
+  syn('Rapid', 'تیز رفتار', 'Swift', 'تیز', 'Slow', 'Steady', 'Late'),
+  syn('Tranquil', 'پرسکون', 'Peaceful', 'پرامن، پرسکون', 'Noisy', 'Violent', 'Restless'),
+  syn('Wrath', 'غضب', 'Anger', 'غصہ', 'Joy', 'Love', 'Calmness'),
+
+  // More antonyms
+  ant('Absent', 'غیر حاضر', 'Present', 'حاضر', 'Missing', 'Away', 'Lost'),
+  ant('Ascend', 'اوپر چڑھنا', 'Descend', 'نیچے اترنا', 'Climb', 'Rise', 'Mount'),
+  ant('Bold', 'نڈر', 'Timid', 'ڈرپوک', 'Brave', 'Daring', 'Fearless'),
+  ant('Bitter', 'کڑوا', 'Sweet', 'میٹھا', 'Sour', 'Harsh', 'Salty'),
+  ant('Create', 'بنانا', 'Destroy', 'تباہ کرنا', 'Make', 'Form', 'Build'),
+  ant('Compulsory', 'لازمی', 'Optional', 'اختیاری', 'Necessary', 'Mandatory', 'Required'),
+  ant('Encourage', 'حوصلہ بڑھانا', 'Discourage', 'حوصلہ شکنی کرنا', 'Support', 'Inspire', 'Cheer'),
+  ant('Flexible', 'لچکدار', 'Rigid', 'سخت، بے لچک', 'Elastic', 'Soft', 'Bendable'),
+  ant('Gradual', 'بتدریج', 'Sudden', 'اچانک', 'Slow', 'Steady', 'Regular'),
+  ant('Loyal', 'وفادار', 'Treacherous', 'غدار', 'Faithful', 'True', 'Devoted'),
+  ant('Majority', 'اکثریت', 'Minority', 'اقلیت', 'Plurality', 'Crowd', 'Mass'),
+  ant('Pride', 'غرور', 'Humility', 'عاجزی', 'Arrogance', 'Vanity', 'Honour'),
+  ant('Rare', 'نایاب', 'Common', 'عام', 'Scarce', 'Unusual', 'Precious'),
+  ant('Rural', 'دیہی', 'Urban', 'شہری', 'Rustic', 'Natural', 'Agricultural'),
+  ant('Victor', 'فاتح', 'Loser', 'ہارنے والا', 'Winner', 'Champion', 'Conqueror'),
+  ant('Voluntary', 'رضاکارانہ، اپنی مرضی سے', 'Forced', 'زبردستی کرایا گیا', 'Willing', 'Free', 'Optional'),
+  ant('Wealth', 'دولت', 'Poverty', 'غربت', 'Riches', 'Fortune', 'Property'),
+
+  // More grammar
+  ["He is fond ___ reading books.", "of", "in", "at", "with", "وہ کتابیں پڑھنے ___ شوقین ہے۔", "of = کا — fond of یعنی کسی چیز کا شوقین ہونا۔"],
+  ["She is married ___ a doctor.", "to", "with", "by", "from", "اس کی شادی ایک ڈاکٹر ___ ہوئی ہے۔", "to = سے — married کے بعد with نہیں بلکہ to آتا ہے۔"],
+  ["He died ___ cancer.", "of", "with", "by", "for", "وہ کینسر ___ مر گیا۔", "of = سے — بیماری سے مرنے کے لیے die of آتا ہے۔"],
+  ["We should abstain ___ smoking.", "from", "of", "to", "with", "ہمیں سگریٹ نوشی ___ پرہیز کرنا چاہیے۔", "from = سے — abstain from یعنی کسی چیز سے باز رہنا۔"],
+  ["I prefer tea ___ coffee.", "to", "than", "from", "over than", "میں کافی پر چائے کو ترجیح دیتا ہوں۔", "to — prefer کے ساتھ than نہیں بلکہ to آتا ہے۔"],
+  ["He is senior ___ me.", "to", "than", "from", "of", "وہ مجھ ___ سینئر ہے۔", "to = سے — senior، junior، superior، inferior کے بعد to آتا ہے۔"],
+  ["The meeting will start ___ 9 o'clock.", "at", "on", "in", "for", "میٹنگ 9 بجے شروع ہوگی۔", "at — گھڑی کے مقررہ وقت کے ساتھ at آتا ہے۔"],
+  ["My birthday is ___ 14 August.", "on", "in", "at", "by", "میری سالگرہ 14 اگست کو ہے۔", "on — تاریخ اور دن کے ساتھ on آتا ہے۔"],
+  ["He was born ___ 1995.", "in", "on", "at", "since", "وہ 1995 میں پیدا ہوا۔", "in = میں — سال اور مہینے کے ساتھ in آتا ہے۔"],
+  ["Divide the sweets ___ the two boys.", "between", "among", "in", "from", "مٹھائی دو لڑکوں کے ___ بانٹ دو۔", "between = درمیان — دو کے لیے between، دو سے زیادہ کے لیے among۔"],
+  ["___ sun rises in the east.", "The", "A", "An", "No article", "سورج مشرق سے نکلتا ہے۔", "The — جو چیز دنیا میں ایک ہی ہو (sun، moon، earth) اس کے ساتھ the آتا ہے۔"],
+  ["Ali is ___ MBA student.", "an", "a", "the", "no article", "علی ایم بی اے کا طالب علم ہے۔", "an — MBA کی آواز 'ایم' vowel sound سے شروع ہوتی ہے۔"],
+  ["The news ___ good.", "is", "are", "were", "have", "خبر اچھی ___۔", "is = ہے — news دیکھنے میں جمع لگتا ہے مگر واحد شمار ہوتا ہے۔"],
+  ["One of my friends ___ in Karachi.", "lives", "live", "living", "are living", "میرے دوستوں میں سے ایک کراچی میں رہتا ہے۔", "lives — One of کے بعد اسم جمع مگر فعل واحد آتا ہے۔"],
+  ["He had left before I ___.", "arrived", "arrive", "have arrived", "will arrive", "میرے پہنچنے سے پہلے وہ جا چکا تھا۔", "arrived — پہلا کام Past Perfect (had left) اور بعد والا Past Indefinite میں آتا ہے۔"],
+  ["If it rains, we ___ at home.", "will stay", "stayed", "would have stayed", "had stayed", "اگر بارش ہوئی تو ہم گھر پر رہیں گے۔", "will stay — First Conditional: if + Present، پھر will + فعل۔"],
+  ["If he had worked hard, he ___ passed.", "would have", "will have", "had", "would", "اگر اس نے محنت کی ہوتی تو وہ پاس ہو جاتا۔", "would have — Third Conditional: if + had + تیسری فارم، پھر would have + تیسری فارم۔"],
+  ["She sings ___ than her sister.", "better", "good", "best", "more better", "وہ اپنی بہن سے بہتر گاتی ہے۔", "better = بہتر — than کے ساتھ Comparative آتا ہے، more better غلط ہے۔"],
+  ["Hardly had I reached the station ___ the train left.", "when", "than", "then", "that", "میں اسٹیشن پہنچا ہی تھا کہ ٹرین چل پڑی۔", "when — Hardly کے ساتھ when اور No sooner کے ساتھ than آتا ہے۔"],
+  ["No sooner did he see the police ___ he ran away.", "than", "when", "then", "that", "پولیس کو دیکھتے ہی وہ بھاگ گیا۔", "than — No sooner کے ساتھ ہمیشہ than آتا ہے۔"],
+  ["Passive voice of 'He ate an apple' is:", "An apple was eaten by him.", "An apple is eaten by him.", "An apple has been eaten by him.", "An apple was being eaten by him.", "'اس نے ایک سیب کھایا' کا Passive Voice کیا ہوگا؟", "سیب اس کے ذریعے کھایا گیا — Past Indefinite کے Passive میں was/were + تیسری فارم۔"],
+  ["Passive voice of 'She will help me' is:", "I will be helped by her.", "I am helped by her.", "I was helped by her.", "I would help her.", "'وہ میری مدد کرے گی' کا Passive Voice کیا ہوگا؟", "Future کے Passive میں will be + تیسری فارم آتی ہے، اور me بدل کر I ہو جاتا ہے۔"],
+  ["Passive voice of 'He has finished the work' is:", "The work has been finished by him.", "The work is finished by him.", "The work had finished by him.", "The work was being finished by him.", "'وہ کام ختم کر چکا ہے' کا Passive Voice کیا ہوگا؟", "Present Perfect کے Passive میں has/have + been + تیسری فارم۔"],
+  ["Indirect speech of: She said, 'I will come tomorrow.'", "She said that she would come the next day.", "She said that she will come tomorrow.", "She said that I would come the next day.", "She says that she comes the next day.", "اس نے کہا، 'میں کل آؤں گی۔' — اس کا Indirect Speech کیا ہوگا؟", "will بدل کر would، I بدل کر she اور tomorrow بدل کر the next day ہو جاتا ہے۔"],
+  ["Indirect speech of: He said to me, 'Where do you live?'", "He asked me where I lived.", "He asked me where did I live.", "He told me where do you live.", "He asked me where do I live.", "اس نے مجھ سے کہا، 'تم کہاں رہتے ہو؟' — اس کا Indirect Speech کیا ہوگا؟", "سوال میں said to بدل کر asked ہوتا ہے، اور بعد میں do/did نہیں آتا: where I lived۔"],
+  ["What is the past tense of 'teach'?", "taught", "teached", "tought", "teaches", "'teach' (پڑھانا) کی ماضی (Past) فارم کیا ہے؟", "taught = پڑھایا (teach – taught – taught)"],
+  ["What is the past participle of 'begin'?", "begun", "began", "beginned", "beginning", "'begin' (شروع کرنا) کی تیسری فارم (Past Participle) کیا ہے؟", "begun (begin – began – begun)"],
+  ["What is the plural of 'ox'?", "oxen", "oxes", "oxens", "ox", "'ox' (بیل) کی جمع کیا ہے؟", "oxen = بیل (جمع)"],
+  ["What is the plural of 'crisis'?", "crises", "crisises", "crisis", "crisies", "'crisis' (بحران) کی جمع کیا ہے؟", "crises = بحران (جمع) — آخر کا is بدل کر es ہو جاتا ہے۔"],
+  ["What is the feminine of 'bull'?", "cow", "mare", "ewe", "hen", "'bull' (بیل) کا مؤنث کیا ہے؟", "cow = گائے۔ mare گھوڑی، ewe بھیڑ اور hen مرغی ہے۔"],
+  ["The word 'honesty' is a/an:", "Abstract noun", "Proper noun", "Collective noun", "Adjective", "لفظ 'honesty' (ایمانداری) کیا ہے؟", "Abstract noun = اسمِ کیفیت — ایسی چیز جسے محسوس کریں مگر چھو نہ سکیں۔"],
+  ["The word 'team' is a/an:", "Collective noun", "Proper noun", "Abstract noun", "Pronoun", "لفظ 'team' (ٹیم) کیا ہے؟", "Collective noun = اسمِ جمع — لوگوں یا چیزوں کے گروہ کا نام۔"],
+  ["In 'He is poor but honest', the word 'but' is a/an:", "Conjunction", "Preposition", "Interjection", "Noun", "'He is poor but honest' (وہ غریب مگر ایماندار ہے) میں 'but' کیا ہے؟", "Conjunction = حرفِ عطف — دو لفظوں یا جملوں کو جوڑتا ہے۔"],
+  ["Choose the correct sentence:", "I saw him yesterday.", "I have seen him yesterday.", "I had see him yesterday.", "I seen him yesterday.", SENTENCE('میں نے کل اسے دیکھا'), "yesterday جیسے گزرے ہوئے مقررہ وقت کے ساتھ Past Indefinite (saw) آتا ہے، have seen نہیں۔"],
+
+  // More spelling
+  ["Choose the correct spelling:", "Occurrence", "Occurence", "Ocurrence", "Occurrance", SPELL('واقعہ'), "Occurrence = واقعہ — دو c اور دو r"],
+  ["Choose the correct spelling:", "Committee", "Commitee", "Comittee", "Committe", SPELL('کمیٹی، مجلس'), "Committee = کمیٹی — دو m، دو t اور دو e"],
+  ["Choose the correct spelling:", "Definitely", "Definately", "Definitly", "Defenitely", SPELL('یقیناً'), "Definitely = یقیناً"],
+  ["Choose the correct spelling:", "Beginning", "Begining", "Beggining", "Beginnig", SPELL('آغاز'), "Beginning = آغاز — دو n"],
+  ["Choose the correct spelling:", "Believe", "Beleive", "Belive", "Beleeve", SPELL('یقین کرنا'), "Believe = یقین کرنا — i پہلے، e بعد میں"],
+  ["Choose the correct spelling:", "Maintenance", "Maintainance", "Maintenence", "Maintanance", SPELL('دیکھ بھال'), "Maintenance = دیکھ بھال"],
+  ["Choose the correct spelling:", "Privilege", "Priviledge", "Privelege", "Previlege", SPELL('خصوصی حق، اعزاز'), "Privilege = خصوصی حق، اعزاز"],
+  ["Choose the correct spelling:", "Lieutenant", "Leiutenant", "Lieutenent", "Leftenant", SPELL('لیفٹیننٹ'), "Lieutenant = لیفٹیننٹ (فوجی عہدہ)"],
+
+  // More idioms
+  ["'To let the cat out of the bag' means:", "To reveal a secret", "To buy a cat", "To be careless", "To help an animal", IDIOM('To let the cat out of the bag', 'بلی کو تھیلے سے باہر نکالنا'), "راز ظاہر کر دینا"],
+  ["'To kick the bucket' means:", "To die", "To play football", "To get angry", "To waste water", IDIOM('To kick the bucket', 'بالٹی کو لات مارنا'), "مر جانا"],
+  ["'To turn a deaf ear' means:", "To ignore", "To become deaf", "To listen carefully", "To shout", IDIOM('To turn a deaf ear', 'بہرا کان پھیرنا'), "بات سنی ان سنی کر دینا"],
+  ["'To pull someone's leg' means:", "To make fun of someone", "To hurt someone", "To help someone", "To stop someone", IDIOM("To pull someone's leg", 'کسی کی ٹانگ کھینچنا'), "مذاق کرنا"],
+  ["'To add fuel to the fire' means:", "To make a situation worse", "To cook food", "To keep warm", "To solve a problem", IDIOM('To add fuel to the fire', 'آگ میں ایندھن ڈالنا'), "جلتی پر تیل ڈالنا، معاملہ مزید بگاڑنا"],
+  ["'To call a spade a spade' means:", "To speak plainly", "To dig the ground", "To tell a lie", "To play cards", IDIOM('To call a spade a spade', 'بیلچے کو بیلچہ کہنا'), "صاف صاف اور کھری بات کہنا"],
+  ["'A white elephant' means:", "A costly but useless thing", "A rare animal", "A strong man", "A valuable gift", IDIOM('A white elephant', 'سفید ہاتھی'), "ایسی چیز جس پر خرچ بہت ہو مگر فائدہ نہ ہو"],
+  ["'To cost an arm and a leg' means:", "To be very expensive", "To be injured", "To be free", "To be very cheap", IDIOM('To cost an arm and a leg', 'ایک بازو اور ایک ٹانگ کی قیمت'), "بہت مہنگا ہونا"],
+  ["'In black and white' means:", "In writing", "In old films", "In the dark", "In two parts", IDIOM('In black and white', 'سیاہ اور سفید میں'), "تحریری طور پر"],
+  ["'By leaps and bounds' means:", "Very rapidly", "Very slowly", "By jumping", "With difficulty", IDIOM('By leaps and bounds', 'چھلانگوں سے'), "بہت تیزی سے (دن دگنی رات چوگنی)"],
+  ["'At the eleventh hour' means:", "At the last moment", "At 11 o'clock", "Very early", "At midnight", IDIOM('At the eleventh hour', 'گیارھویں گھنٹے پر'), "بالکل آخری وقت پر"],
+
+  // More one-word substitution
+  ["A place where bees are kept:", "Apiary", "Aviary", "Aquarium", "Orchard", "وہ جگہ جہاں شہد کی مکھیاں پالی جاتی ہیں:", "Apiary = مکھیوں کا فارم۔ Aviary پرندوں کے لیے ہوتا ہے۔"],
+  ["One who is present everywhere:", "Omnipresent", "Omnipotent", "Omniscient", "Omnivorous", "وہ جو ہر جگہ موجود ہو:", "Omnipresent = ہر جگہ موجود"],
+  ["One who eats human flesh:", "Cannibal", "Carnivore", "Vegetarian", "Omnivore", "وہ جو انسانی گوشت کھاتا ہو:", "Cannibal = آدم خور"],
+  ["Fear of water:", "Hydrophobia", "Acrophobia", "Claustrophobia", "Photophobia", "پانی کا خوف:", "Hydrophobia = پانی کا خوف"],
+  ["Government by the people:", "Democracy", "Monarchy", "Autocracy", "Aristocracy", "عوام کی حکومت:", "Democracy = جمہوریت"],
+  ["Writing that cannot be read:", "Illegible", "Invisible", "Illiterate", "Illegal", "ایسی تحریر جو پڑھی نہ جا سکے:", "Illegible = ناقابلِ مطالعہ (تحریر)"],
+  ["A person who walks on foot:", "Pedestrian", "Passenger", "Equestrian", "Cyclist", "پیدل چلنے والا شخص:", "Pedestrian = پیدل چلنے والا"],
+  ["A child whose parents are dead:", "Orphan", "Widow", "Bachelor", "Infant", "وہ بچہ جس کے والدین فوت ہو چکے ہوں:", "Orphan = یتیم"],
+  ["One who looks at the bright side of things:", "Optimist", "Pessimist", "Atheist", "Egoist", "وہ شخص جو ہر چیز کا روشن پہلو دیکھے:", "Optimist = پرامید شخص"],
+  ["The murder of one's own brother:", "Fratricide", "Patricide", "Matricide", "Regicide", "اپنے بھائی کا قتل:", "Fratricide = بھائی کا قتل۔ Patricide باپ کا اور Matricide ماں کا قتل ہے۔"],
 ];
 
 export default english;

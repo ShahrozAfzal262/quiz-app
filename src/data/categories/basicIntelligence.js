@@ -5,6 +5,9 @@
 const SERIES = 'سلسلے (series) کا اگلا عدد معلوم کریں — دیکھیں کہ ہر عدد پچھلے عدد سے کیسے بدل رہا ہے (جمع، ضرب یا کوئی خاص ترتیب)۔';
 const LETTERS = 'حروف کے سلسلے میں اگلا حرف معلوم کریں — دیکھیں کہ حروفِ تہجی (A, B, C...) میں ہر بار کتنے حرف آگے یا پیچھے جا رہے ہیں۔';
 const ODD = (items) => `${items} — ان میں سے کون سا باقیوں سے مختلف ہے؟ (باقی تین میں کوئی بات مشترک ہے)`;
+// Short forms: ser(series, answer, 3 wrong options, Urdu solution) and odd(items in Urdu, answer, 3 others, Urdu reason)
+const ser = (series, a, b, c, d, how) => [`Find the next number: ${series}, ?`, a, b, c, d, SERIES, how];
+const odd = (items, a, b, c, d, why) => ['Find the odd one out:', a, b, c, d, ODD(items), why];
 
 const basicIntelligence = [
   // Number & letter series
@@ -132,6 +135,119 @@ const basicIntelligence = [
   ["Ali is taller than Bilal, and Bilal is taller than Chand. Who is the shortest?", "Chand", "Ali", "Bilal", "Cannot be determined", "علی، بلال سے لمبا ہے اور بلال، چاند سے لمبا ہے۔ سب سے چھوٹے قد کا کون ہے؟", "ترتیب: علی > بلال > چاند — اس لیے چاند سب سے چھوٹا ہے۔"],
   ["In a row of 20 students, Ahmed is 7th from the left. What is his position from the right?", "14th", "13th", "12th", "15th", "20 طلبہ کی قطار میں احمد بائیں طرف سے ساتویں نمبر پر ہے۔ دائیں طرف سے اس کا نمبر کیا ہے؟", "دائیں سے نمبر = کل − بائیں والا نمبر + 1 = 20 − 7 + 1 = 14 واں"],
   ["How many triangles are formed when both diagonals of a square are drawn?", "8", "4", "6", "10", "ایک مربع میں دونوں وتر (کونے سے سامنے والے کونے تک لکیریں) کھینچیں تو کل کتنی تکونیں (Triangles) بنیں گی؟", "4 چھوٹی تکونیں بیچ میں بنتی ہیں، اور ہر وتر مربع کو 2 بڑی تکونوں میں بانٹتا ہے (2 وتر × 2 = 4)۔ کل 4 + 4 = 8"],
+
+  // More number & letter series
+  ser('5, 11, 17, 23', '29', '28', '30', '31', "ہر بار 6 جمع ہو رہا ہے: 23 + 6 = 29"),
+  ser('2, 6, 18, 54', '162', '108', '148', '216', "ہر بار 3 سے ضرب: 54 × 3 = 162"),
+  ser('1, 2, 6, 24, 120', '720', '240', '600', '840', "پہلے 2 سے ضرب، پھر 3، 4، 5، اب 6 سے: 120 × 6 = 720"),
+  ser('50, 45, 40, 35', '30', '25', '32', '28', "ہر بار 5 کم ہو رہا ہے: 35 − 5 = 30"),
+  ser('3, 5, 9, 17, 33', '65', '49', '64', '66', "ہر عدد کو 2 سے ضرب دے کر 1 کم کریں: 33 × 2 − 1 = 65"),
+  ser('1, 5, 14, 30', '55', '46', '50', '60', "مربع اعداد جمع ہو رہے ہیں: +4، +9، +16، اب +25: 30 + 25 = 55"),
+  ser('81, 27, 9, 3', '1', '0', '2', '6', "ہر بار 3 سے تقسیم: 3 ÷ 3 = 1"),
+  ser('7, 10, 8, 11, 9, 12', '10', '13', '11', '14', "باری باری +3 اور −2: 12 − 2 = 10"),
+  ser('2, 4, 7, 11, 16', '22', '20', '21', '24', "فرق ایک ایک بڑھ رہا ہے: +2، +3، +4، +5، اب +6: 16 + 6 = 22"),
+  ser('11, 13, 17, 19, 23', '29', '25', '27', '31', "یہ مفرد (prime) اعداد ہیں۔ 23 کے بعد اگلا مفرد عدد 29 ہے۔"),
+  ser('6, 13, 27, 55', '111', '110', '109', '83', "ہر عدد کو 2 سے ضرب دے کر 1 جمع کریں: 55 × 2 + 1 = 111"),
+  ser('144, 121, 100, 81', '64', '72', '49', '60', "یہ الٹی ترتیب میں مربع اعداد ہیں: 12، 11، 10، 9 کے مربع، اب 8 × 8 = 64"),
+  ["Find the missing number: 4, 9, ?, 25, 36", "16", "12", "15", "20", "سلسلے میں خالی جگہ (?) والا عدد معلوم کریں۔", "یہ مربع اعداد ہیں: 2×2، 3×3، 4×4 = 16، 5×5، 6×6"],
+  ["Find the wrong number in the series: 2, 4, 8, 15, 32", "15", "4", "8", "32", "اس سلسلے میں کون سا عدد غلط ہے؟", "ہر عدد دُگنا ہونا چاہیے: 2، 4، 8، 16، 32 — اس لیے 15 غلط ہے، یہاں 16 آنا تھا۔"],
+  ["Find the next letter: A, D, G, J, ?", "M", "L", "N", "K", LETTERS, "ہر بار 3 حرف آگے: J (K L) → M"],
+  ["Find the next letter: Y, W, U, S, ?", "Q", "R", "P", "O", LETTERS, "الٹی ترتیب میں ایک حرف چھوڑ کر: S (R) → Q"],
+  ["Find the next term: AZ, BY, CX, ?", "DW", "DV", "EW", "DX", LETTERS, "پہلا حرف آگے (A، B، C، D) اور دوسرا پیچھے (Z، Y، X، W) جا رہا ہے → DW"],
+  ["Find the next letter: A, B, D, G, K, ?", "P", "O", "N", "Q", LETTERS, "فاصلہ ایک ایک بڑھ رہا ہے: +1، +2، +3، +4، اب +5: K کے بعد L M N O P → P"],
+  ["Find the next term: A1, C3, E5, G7, ?", "I9", "H8", "I8", "J9", LETTERS, "حرف ایک چھوڑ کر آگے (G → I) اور عدد 2 بڑھ رہا ہے (7 → 9) → I9"],
+
+  // More analogies
+  ["King : Queen :: Son : ?", "Daughter", "Father", "Mother", "Brother", "بادشاہ کا مؤنث ملکہ ہے، تو بیٹے کا مؤنث کیا ہے؟", "Daughter = بیٹی"],
+  ["Cat : Kitten :: Lion : ?", "Cub", "Calf", "Puppy", "Lamb", "بلی کا بچہ Kitten کہلاتا ہے، تو شیر کا بچہ کیا کہلاتا ہے؟", "Cub = شیر کا بچہ۔ Lamb بھیڑ کا بچہ ہے۔"],
+  ["Bird : Nest :: Horse : ?", "Stable", "Hive", "Den", "Web", "پرندہ گھونسلے میں رہتا ہے، تو گھوڑا کہاں رہتا ہے؟", "Stable = اصطبل"],
+  ["Author : Book :: Composer : ?", "Music", "Painting", "Statue", "Film", "مصنف کتاب لکھتا ہے، تو Composer کیا بناتا ہے؟", "Music = موسیقی — Composer یعنی دھن بنانے والا۔"],
+  ["Farmer : Field :: Pilot : ?", "Aeroplane", "Ship", "Train", "Kitchen", "کسان کھیت میں کام کرتا ہے، تو پائلٹ کہاں کام کرتا ہے؟", "Aeroplane = ہوائی جہاز"],
+  ["Kilogram : Weight :: Metre : ?", "Length", "Time", "Temperature", "Volume", "کلوگرام سے وزن ناپتے ہیں، تو میٹر سے کیا ناپتے ہیں؟", "Length = لمبائی"],
+  ["Nose : Smell :: Tongue : ?", "Taste", "Hear", "See", "Touch", "ناک سے سونگھتے ہیں، تو زبان سے کیا کرتے ہیں؟", "Taste = چکھنا"],
+  ["Week : Days :: Year : ?", "Months", "Hours", "Minutes", "Seconds", "ہفتہ دنوں سے بنتا ہے، تو سال کس سے بنتا ہے؟", "Months = مہینے"],
+  ["Triangle : 3 :: Pentagon : ?", "5", "4", "6", "8", "تکون کے 3 ضلعے ہوتے ہیں، تو Pentagon (مخمس) کے کتنے ہوتے ہیں؟", "Pentagon کے 5 ضلعے ہوتے ہیں۔"],
+  ["Blind : Sight :: Deaf : ?", "Hearing", "Speech", "Smell", "Touch", "نابینا میں نظر نہیں ہوتی، تو بہرے میں کیا نہیں ہوتا؟", "Hearing = سننے کی صلاحیت"],
+  ["Egypt : Cairo :: Turkey : ?", "Ankara", "Istanbul", "Izmir", "Athens", "قاہرہ مصر کا دارالحکومت ہے، تو ترکی کا دارالحکومت کیا ہے؟", "Ankara = انقرہ (استنبول سب سے بڑا شہر ہے، دارالحکومت نہیں)"],
+  ["6 : 36 :: 8 : ?", "64", "48", "56", "72", "6 کا تعلق 36 سے ہے، تو اسی اصول سے 8 کا تعلق کس عدد سے ہوگا؟", "6 × 6 = 36 (مربع)، اسی طرح 8 × 8 = 64"],
+  ["2 : 8 :: 5 : ?", "125", "25", "20", "40", "2 کا مکعب 8 ہے، تو 5 کا مکعب کیا ہے؟", "2 × 2 × 2 = 8، اسی طرح 5 × 5 × 5 = 125"],
+
+  // More odd one out
+  odd('گلاب، چنبیلی، کنول، گاجر', 'Carrot', 'Rose', 'Jasmine', 'Lotus', "گاجر سبزی ہے، باقی سب پھول ہیں۔"),
+  odd('وہیل، شارک، سالمن، ٹونا', 'Whale', 'Shark', 'Salmon', 'Tuna', "وہیل ممالیہ ہے جو پھیپھڑوں سے سانس لیتی ہے، باقی سب مچھلیاں ہیں۔"),
+  odd('ایشیا، افریقہ، یورپ، پاکستان', 'Pakistan', 'Asia', 'Africa', 'Europe', "پاکستان ایک ملک ہے، باقی سب براعظم ہیں۔"),
+  odd('27، 8، 64، 100', '100', '8', '27', '64', "8، 27 اور 64 مکعب اعداد ہیں (2، 3 اور 4 کے)، 100 مکعب عدد نہیں۔"),
+  odd('13، 17، 19، 21', '21', '13', '17', '19', "21 = 3 × 7، اس لیے مفرد نہیں۔ باقی سب مفرد (prime) اعداد ہیں۔"),
+  odd('بڑھئی، درزی، ڈاکٹر، ہتھوڑا', 'Hammer', 'Carpenter', 'Tailor', 'Doctor', "ہتھوڑا ایک اوزار ہے، باقی سب پیشے ہیں۔"),
+  odd('ستار، بانسری، طبلہ، کتاب', 'Book', 'Sitar', 'Flute', 'Tabla', "کتاب موسیقی کا ساز نہیں، باقی سب ساز ہیں۔"),
+  odd('مکڑی، چیونٹی، مکھی، مچھر', 'Spider', 'Ant', 'Housefly', 'Mosquito', "مکڑی کی 8 ٹانگیں ہوتی ہیں، باقی سب کیڑے ہیں جن کی 6 ٹانگیں ہوتی ہیں۔"),
+  odd('کلومیٹر، میٹر، سینٹی میٹر، لیٹر', 'Litre', 'Kilometre', 'Metre', 'Centimetre', "لیٹر سے مائع ناپتے ہیں، باقی سب لمبائی کی اکائیاں ہیں۔"),
+  odd('A، E، I، M', 'M', 'A', 'E', 'I', "A، E اور I حروفِ علت (vowels) ہیں، M نہیں۔"),
+
+  // More coding - decoding
+  ["If PEN is coded as QFO, how is INK coded?", "JOL", "JNL", "HMJ", "JOK", "کوڈنگ: PEN کو QFO لکھا گیا ہے۔ اسی اصول سے INK کو کیا لکھیں گے؟", "ہر حرف ایک قدم آگے: I→J، N→O، K→L = JOL"],
+  ["If CAT is coded as ECV, how is DOG coded?", "FQI", "EPH", "FPI", "GQI", "کوڈنگ: CAT کو ECV لکھا گیا ہے۔ اسی اصول سے DOG کو کیا لکھیں گے؟", "ہر حرف دو قدم آگے: D→F، O→Q، G→I = FQI"],
+  ["If A = 1, B = 2 ... Z = 26, then CAB = ?", "6", "5", "7", "312", "اگر A=1، B=2 ... Z=26 ہو تو CAB کے حروف کا مجموعہ کتنا ہوگا؟", "C=3، A=1، B=2 → 3 + 1 + 2 = 6"],
+  ["If A = 26, B = 25 ... Z = 1, then what is the value of C?", "24", "3", "23", "25", "اگر حروف کو الٹے نمبر دیے جائیں (A=26، B=25 ... Z=1) تو C کا نمبر کیا ہوگا؟", "A=26، B=25، C=24"],
+  ["If LION is written as NOIL, how is TIGER written?", "REGIT", "REGTI", "TIGRE", "RGEIT", "کوڈنگ: LION کو NOIL لکھا گیا ہے۔ اسی اصول سے TIGER کو کیا لکھیں گے؟", "لفظ الٹا لکھا گیا ہے۔ TIGER الٹا = REGIT"],
+  ["If 3 * 4 = 25 and 2 * 3 = 13, then 4 * 5 = ?", "41", "20", "40", "45", "یہاں '*' کا خاص مطلب ہے۔ 3 * 4 = 25 اور 2 * 3 = 13 ہے، تو 4 * 5 کتنا ہوگا؟", "دونوں کے مربع جمع کریں: 9 + 16 = 25، 4 + 9 = 13، تو 16 + 25 = 41"],
+  ["If '+' means '×' and '−' means '+', then 4 + 5 − 2 = ?", "22", "7", "11", "18", "اگر '+' کا مطلب ضرب اور '−' کا مطلب جمع ہو، تو 4 + 5 − 2 کتنا ہوگا؟", "بدل کر لکھیں: 4 × 5 + 2 = 20 + 2 = 22"],
+  ["If 'red' is called 'blue' and 'blue' is called 'green', what is the colour of the clear sky called?", "Green", "Blue", "Red", "White", "اگر سرخ کو نیلا اور نیلے کو سبز کہا جائے، تو صاف آسمان کا رنگ کیا کہلائے گا؟", "آسمان نیلا ہے، اور نیلے کو یہاں 'سبز' کہا گیا ہے → Green"],
+
+  // More directions
+  ["If you face west and turn right, which direction will you face?", "North", "South", "East", "North-West", "اگر آپ کا منہ مغرب کی طرف ہو اور آپ دائیں مڑیں تو منہ کس سمت ہوگا؟", "مغرب کی طرف منہ ہو تو دایاں ہاتھ شمال (North) کی طرف ہوتا ہے۔"],
+  ["If you face south and turn left, which direction will you face?", "East", "West", "North", "South-West", "اگر آپ کا منہ جنوب کی طرف ہو اور آپ بائیں مڑیں تو منہ کس سمت ہوگا؟", "جنوب کی طرف منہ ہو تو بایاں ہاتھ مشرق (East) کی طرف ہوتا ہے۔"],
+  ["A man walks 3 km east and then 4 km north. How far is he from the start?", "5 km", "7 km", "1 km", "6 km", "ایک آدمی 3 کلومیٹر مشرق اور پھر 4 کلومیٹر شمال جاتا ہے۔ وہ شروع والی جگہ سے سیدھا کتنی دور ہے؟", "قائمۃ الزاویہ تکون: 3² + 4² = 9 + 16 = 25، اور 25 کا جذر 5 کلومیٹر"],
+  ["A man walks 6 km south and then 8 km west. How far is he from the start?", "10 km", "14 km", "2 km", "12 km", "ایک آدمی 6 کلومیٹر جنوب اور پھر 8 کلومیٹر مغرب جاتا ہے۔ وہ شروع والی جگہ سے سیدھا کتنی دور ہے؟", "6² + 8² = 36 + 64 = 100، اور 100 کا جذر 10 کلومیٹر"],
+  ["In the evening, if you face the setting sun, which direction is on your left?", "South", "North", "East", "West", "شام کو ڈوبتے سورج کی طرف منہ ہو تو آپ کے بائیں ہاتھ کون سی سمت ہوگی؟", "سورج مغرب میں ڈوبتا ہے۔ مغرب کی طرف منہ ہو تو بائیں طرف جنوب (South) ہے۔"],
+  ["A girl walks 5 m north, then 5 m south. How far is she from the start?", "0 m", "10 m", "5 m", "25 m", "ایک لڑکی 5 میٹر شمال اور پھر 5 میٹر جنوب جاتی ہے۔ وہ شروع والی جگہ سے کتنی دور ہے؟", "جتنا آگے گئی اتنا ہی واپس آئی، اس لیے فاصلہ 0"],
+  ["Which direction is opposite to South-East?", "North-West", "North-East", "South-West", "North", "جنوب مشرق (South-East) کی بالکل الٹی سمت کون سی ہے؟", "South کا الٹ North اور East کا الٹ West → North-West (شمال مغرب)"],
+
+  // More blood relations
+  ["The wife of my father's only son is my (I am a woman):", "Sister-in-law", "Sister", "Mother", "Aunt", "میں ایک عورت ہوں۔ میرے والد کے اکلوتے بیٹے کی بیوی میری کیا لگتی ہے؟", "والد کا اکلوتا بیٹا میرا بھائی ہے، اور بھائی کی بیوی = بھابھی (Sister-in-law)"],
+  ["The sister of my mother is my:", "Aunt", "Niece", "Cousin", "Grandmother", "میری والدہ کی بہن میری کیا لگتی ہیں؟", "Aunt = خالہ"],
+  ["The daughter of my brother is my:", "Niece", "Nephew", "Cousin", "Aunt", "میرے بھائی کی بیٹی میری کیا لگتی ہے؟", "Niece = بھتیجی"],
+  ["The father of my wife is my:", "Father-in-law", "Grandfather", "Uncle", "Brother-in-law", "میری بیوی کے والد میرے کیا لگتے ہیں؟", "Father-in-law = سسر"],
+  ["A is the father of B, and B is the father of C. A is C's:", "Grandfather", "Father", "Uncle", "Brother", "A، B کا والد ہے اور B، C کا والد ہے۔ A، C کا کیا لگتا ہے؟", "والد کا والد = دادا (Grandfather)"],
+  ["A is B's sister, and B is C's mother. A is C's:", "Aunt", "Sister", "Mother", "Niece", "A، B کی بہن ہے اور B، C کی ماں ہے۔ A، C کی کیا لگتی ہے؟", "ماں کی بہن = خالہ (Aunt)"],
+  ["A man said about a woman, 'Her mother is the only daughter of my mother.' The man is the woman's:", "Uncle", "Father", "Brother", "Grandfather", "ایک آدمی نے ایک عورت کے بارے میں کہا: 'اس کی ماں میری ماں کی اکلوتی بیٹی ہے۔' آدمی اس عورت کا کیا لگتا ہے؟", "میری ماں کی اکلوتی بیٹی = میری بہن۔ عورت میری بہن کی بیٹی ہے، اس لیے میں اس کا ماموں (Uncle) ہوں۔"],
+
+  // More arithmetic
+  ["What is 15% of 300?", "45", "30", "50", "60", "300 کا 15 فیصد کتنا ہے؟", "300 × 15 ÷ 100 = 45"],
+  ["What is 40% of 150?", "60", "40", "50", "75", "150 کا 40 فیصد کتنا ہے؟", "150 × 40 ÷ 100 = 60"],
+  ["30 is what percent of 120?", "25%", "30%", "20%", "40%", "30، 120 کا کتنے فیصد ہے؟", "30 ÷ 120 × 100 = 25%"],
+  ["What is the square root of 225?", "15", "25", "14", "16", "225 کا جذر (Square root) کیا ہے؟", "15 × 15 = 225"],
+  ["What is the cube of 4?", "64", "16", "12", "48", "4 کا مکعب (Cube) کیا ہے؟", "4 × 4 × 4 = 64"],
+  ["What is the average of the first five natural numbers?", "3", "2.5", "5", "15", "پہلے پانچ قدرتی اعداد (1 سے 5) کی اوسط کیا ہے؟", "(1 + 2 + 3 + 4 + 5) ÷ 5 = 15 ÷ 5 = 3"],
+  ["What is the sum of the numbers from 1 to 100?", "5050", "5000", "5500", "10100", "1 سے 100 تک تمام اعداد کا مجموعہ کیا ہے؟", "فارمولا: n × (n + 1) ÷ 2 = 100 × 101 ÷ 2 = 5050"],
+  ["A car covers 240 km in 4 hours. What is its speed?", "60 km/h", "80 km/h", "50 km/h", "40 km/h", "ایک گاڑی 4 گھنٹے میں 240 کلومیٹر طے کرتی ہے۔ اس کی رفتار کیا ہے؟", "رفتار = فاصلہ ÷ وقت = 240 ÷ 4 = 60 کلومیٹر فی گھنٹہ"],
+  ["A 100 m long train passes a pole in 5 seconds. What is its speed?", "72 km/h", "20 km/h", "50 km/h", "100 km/h", "100 میٹر لمبی ٹرین ایک کھمبے کو 5 سیکنڈ میں پار کرتی ہے۔ اس کی رفتار کیا ہے؟", "100 ÷ 5 = 20 میٹر فی سیکنڈ۔ کلومیٹر فی گھنٹہ کے لیے 3.6 سے ضرب: 20 × 3.6 = 72"],
+  ["A can do a job in 10 days and B in 15 days. Working together, they will finish it in:", "6 days", "5 days", "12 days", "25 days", "A ایک کام 10 دن میں اور B وہی کام 15 دن میں کرتا ہے۔ دونوں مل کر کتنے دن میں کریں گے؟", "(10 × 15) ÷ (10 + 15) = 150 ÷ 25 = 6 دن"],
+  ["8 men can build a wall in 6 days. How many days will 12 men take?", "4 days", "9 days", "3 days", "5 days", "8 آدمی ایک دیوار 6 دن میں بناتے ہیں۔ 12 آدمی کتنے دن لیں گے؟", "کل کام = 8 × 6 = 48، تو 48 ÷ 12 = 4 دن"],
+  ["Bought for Rs. 200 and sold for Rs. 150. What is the loss percentage?", "25%", "50%", "33%", "20%", "ایک چیز 200 روپے میں خریدی اور 150 میں بیچی۔ کتنے فیصد نقصان ہوا؟", "نقصان = 50 روپے۔ 50 ÷ 200 × 100 = 25%"],
+  ["Divide Rs. 500 between two people in the ratio 2 : 3. What is the larger share?", "Rs. 300", "Rs. 200", "Rs. 250", "Rs. 350", "500 روپے کو 2 : 3 کی نسبت سے تقسیم کریں۔ بڑا حصہ کتنا ہوگا؟", "کل حصے 2 + 3 = 5۔ ایک حصہ 500 ÷ 5 = 100، بڑا حصہ 3 × 100 = 300 روپے"],
+  ["What is the area of a rectangle 8 m long and 5 m wide?", "40 m²", "26 m²", "13 m²", "80 m²", "8 میٹر لمبے اور 5 میٹر چوڑے مستطیل کا رقبہ کتنا ہے؟", "رقبہ = لمبائی × چوڑائی = 8 × 5 = 40 مربع میٹر"],
+  ["What is the perimeter of a square with a side of 6 cm?", "24 cm", "36 cm", "12 cm", "18 cm", "6 سینٹی میٹر ضلع والے مربع کا احاطہ (Perimeter) کتنا ہے؟", "احاطہ = 4 × ضلع = 4 × 6 = 24 سینٹی میٹر"],
+  ["What is the LCM of 8 and 12?", "24", "48", "4", "96", "8 اور 12 کا ذو اضعافِ اقل (LCM) کیا ہے؟", "8 کا پہاڑا: 8، 16، 24 اور 12 کا: 12، 24 — پہلا مشترک عدد 24"],
+  ["10 + 5 × 2 = ?", "20", "30", "25", "17", "10 + 5 × 2 کا جواب کیا ہے؟", "پہلے ضرب، پھر جمع (DMAS): 5 × 2 = 10، پھر 10 + 10 = 20"],
+  ["If 3x + 4 = 19, then x = ?", "5", "4", "6", "7", "اگر 3x + 4 = 19 ہو تو x کیا ہے؟", "3x = 19 − 4 = 15، تو x = 15 ÷ 3 = 5"],
+  ["What is the only even prime number?", "2", "4", "1", "6", "وہ کون سا واحد جفت عدد ہے جو مفرد (prime) بھی ہے؟", "2 صرف 1 اور خود پر تقسیم ہوتا ہے۔ باقی ہر جفت عدد 2 پر بھی تقسیم ہو جاتا ہے۔"],
+  ["A father is 3 times as old as his son. The sum of their ages is 48. How old is the son?", "12", "16", "36", "14", "والد کی عمر بیٹے سے 3 گنا ہے۔ دونوں کی عمروں کا مجموعہ 48 ہے۔ بیٹے کی عمر کیا ہے؟", "کل 1 + 3 = 4 حصے۔ 48 ÷ 4 = 12 سال (والد 36)"],
+
+  // More clock & calendar
+  ["What is the angle between the hour and minute hands at 4:00?", "120°", "90°", "100°", "150°", "4 بجے گھڑی کی دونوں سوئیوں کے درمیان کتنا زاویہ ہوتا ہے؟", "ہر گھنٹہ 30° ہے: 4 × 30° = 120°"],
+  ["How many degrees does the minute hand move in 10 minutes?", "60°", "30°", "10°", "90°", "منٹ والی سوئی 10 منٹ میں کتنے درجے گھومتی ہے؟", "60 منٹ میں 360°، یعنی ہر منٹ 6°۔ 10 × 6° = 60°"],
+  ["How many days are there in a leap year?", "366", "365", "364", "360", "لیپ کے سال میں کتنے دن ہوتے ہیں؟", "لیپ کے سال میں فروری کے 29 دن ہوتے ہیں، اس لیے کل 366"],
+  ["Which of these was a leap year?", "2024", "2022", "2023", "2025", "ان میں سے کون سا لیپ کا سال تھا؟", "جو سال 4 پر پورا تقسیم ہو: 2024 ÷ 4 = 506"],
+  ["If today is Friday, what day will it be after 30 days?", "Sunday", "Saturday", "Monday", "Friday", "اگر آج جمعہ ہے تو 30 دن بعد کون سا دن ہوگا؟", "30 = 4 ہفتے (28 دن) + 2 دن۔ جمعہ + 2 دن = اتوار (Sunday)"],
+  ["If yesterday was Tuesday, what day will tomorrow be?", "Thursday", "Wednesday", "Friday", "Monday", "اگر گزرا ہوا کل منگل تھا تو آنے والا کل کون سا دن ہوگا؟", "کل منگل → آج بدھ → آنے والا کل جمعرات (Thursday)"],
+
+  // More reasoning
+  ["In a row, Sara is 8th from the left and 13th from the right. How many students are in the row?", "20", "21", "19", "22", "قطار میں سارہ بائیں سے آٹھویں اور دائیں سے تیرھویں نمبر پر ہے۔ قطار میں کل کتنے طلبہ ہیں؟", "کل = 8 + 13 − 1 = 20 (سارہ دو بار گنی گئی، اس لیے 1 کم کیا)"],
+  ["A is older than B, C is older than A. Who is the oldest?", "C", "A", "B", "Cannot be determined", "A، B سے بڑا ہے اور C، A سے بڑا ہے۔ سب سے بڑا کون ہے؟", "ترتیب: C > A > B — سب سے بڑا C"],
+  ["All roses are flowers. Some flowers are red. Therefore:", "Some roses may be red, but it is not certain", "All roses are red", "No rose is red", "All flowers are roses", "تمام گلاب پھول ہیں۔ کچھ پھول سرخ ہیں۔ کیا نتیجہ نکلتا ہے؟", "سرخ پھول گلاب بھی ہو سکتے ہیں اور کوئی دوسرے پھول بھی، اس لیے یقین سے نہیں کہا جا سکتا۔"],
+  ["Five people shake hands with each other once. How many handshakes take place?", "10", "20", "25", "5", "پانچ لوگ ایک دوسرے سے ایک ایک بار ہاتھ ملاتے ہیں۔ کل کتنی بار ہاتھ ملائے گئے؟", "5 × 4 ÷ 2 = 10 (ہر مصافحہ دو لوگوں میں ہوتا ہے، اس لیے 2 سے تقسیم)"],
+  ["How many faces does a cube have?", "6", "4", "8", "12", "مکعب (Cube) کی کتنی سطحیں (Faces) ہوتی ہیں؟", "6 سطحیں، جیسے لڈو کے پانسے کی۔ (8 کونے اور 12 کنارے ہوتے ہیں)"],
 ];
 
 export default basicIntelligence;
